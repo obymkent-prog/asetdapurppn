@@ -80,35 +80,35 @@ export function Sidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 border-r border-slate-800 flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200 shadow-xs flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
           openMobile ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Subtle top accent stripe */}
-        <div className="h-1 w-full bg-gradient-to-r from-teal-400 via-sky-400 to-indigo-400 shrink-0" />
+        <div className="h-1 w-full bg-gradient-to-r from-teal-500 via-sky-500 to-indigo-500 shrink-0" />
 
         {/* Brand */}
-        <div className="h-15 px-6 flex items-center justify-between border-b border-slate-800 shrink-0">
+        <div className="h-15 px-6 flex items-center justify-between border-b border-slate-200 shrink-0">
           <button
             type="button"
             onClick={() => handleClick('dashboard')}
-            className="flex items-center gap-2.5 text-left cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded"
+            className="flex items-center gap-2.5 text-left cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded"
           >
-            <span className="w-10 h-9 rounded-lg bg-white border border-slate-700/60 p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+            <span className="w-10 h-9 rounded-lg bg-white border border-slate-200 p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs">
               <img
                 src="/assets/aistudio/Logo_PPN_7028391e.png"
                 alt="Logo PPN Group"
                 className="w-full h-full object-contain"
               />
             </span>
-            <span className="text-base font-bold tracking-tight text-white">
+            <span className="text-base font-bold tracking-tight text-slate-900">
               Aset Dapur PPN
             </span>
           </button>
           <button
             type="button"
             onClick={onCloseMobile}
-            className="lg:hidden p-1.5 text-slate-400 hover:text-white rounded-md cursor-pointer"
+            className="lg:hidden p-1.5 text-slate-500 hover:text-slate-900 rounded-md cursor-pointer"
             aria-label="Tutup menu"
           >
             <X className="w-5 h-5" />
@@ -128,16 +128,16 @@ export function Sidebar({
                 <button
                   type="button"
                   onClick={() => handleClick(item.id)}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
+                  className={`w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
                     active
-                      ? 'bg-teal-500/20 text-teal-200 ring-1 ring-inset ring-teal-400/30'
-                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                      ? 'bg-teal-50 text-teal-800 ring-1 ring-inset ring-teal-200 font-semibold'
+                      : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
                   }`}
                 >
                   <span className="flex items-center gap-3">
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
-                        active ? 'text-teal-300' : 'text-slate-400'
+                        active ? 'text-teal-600' : 'text-slate-400'
                       }`}
                     />
                     <span>{item.label}</span>
@@ -146,7 +146,7 @@ export function Sidebar({
                     {count !== null && (
                       <span
                         className={`text-xs font-mono tabular-nums ${
-                          active ? 'text-teal-200 font-semibold' : 'text-slate-400'
+                          active ? 'text-teal-700 font-semibold' : 'text-slate-500'
                         }`}
                       >
                         {count}
@@ -164,7 +164,7 @@ export function Sidebar({
 
                 {/* Sub-tabs with the 6 Kitchen names and color markers */}
                 {isKitchens && kitchens.length > 0 && kitchensExpanded && (
-                  <div className="mt-1 ml-4 pl-3 border-l border-slate-700/80 space-y-0.5">
+                  <div className="mt-1 ml-4 pl-3 border-l border-slate-200 space-y-0.5">
                     {kitchens.map((k, idx) => {
                       const subActive =
                         activeTab === 'kitchens' && activeKitchenId === k.id;
@@ -177,8 +177,8 @@ export function Sidebar({
                           title={k.name}
                           className={`w-full flex items-center gap-2 text-left px-2.5 py-1.5 text-xs rounded-md transition-colors cursor-pointer ${
                             subActive
-                              ? 'bg-slate-800 text-white font-semibold ring-1 ring-inset ring-slate-700'
-                              : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
+                              ? `${theme.cardBg} ${theme.codeText} font-semibold ring-1 ring-inset ${theme.cardBorder}`
+                              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                           }`}
                         >
                           <span className={`w-2 h-2 rounded-xs shrink-0 ${theme.dotBg}`} />
@@ -194,11 +194,11 @@ export function Sidebar({
         </nav>
 
         {/* Quiet DB Footer (Real connection state only) */}
-        <div className="px-5 py-4 border-t border-slate-800 bg-slate-950/30 shrink-0">
-          <div className="flex items-center gap-2.5 text-xs text-slate-300">
+        <div className="px-5 py-4 border-t border-slate-200 bg-slate-50/90 shrink-0">
+          <div className="flex items-center gap-2.5 text-xs text-slate-700 font-medium">
             <Database
               className={`w-3.5 h-3.5 shrink-0 ${
-                dbConnected === false ? 'text-rose-400' : 'text-teal-400'
+                dbConnected === false ? 'text-rose-600' : 'text-teal-600'
               }`}
             />
             <span className="truncate">
@@ -209,7 +209,7 @@ export function Sidebar({
                   : 'Menghubungkan...'}
             </span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">
+          <p className="text-[11px] text-slate-500 mt-1">
             Akses terbuka · 6 unit SPPG
           </p>
         </div>
