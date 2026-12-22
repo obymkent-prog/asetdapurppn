@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   collection,
   deleteDoc,
@@ -11,7 +11,7 @@ import {
   updateDoc,
   writeBatch,
 } from 'firebase/firestore';
-import { Menu, Plus, Database, Sparkles, ArrowLeftRight } from 'lucide-react';
+import { Menu, Plus, Database, Sparkles, ArrowLeftRight, Calendar, RotateCcw } from 'lucide-react';
 import {
   db,
   handleFirestoreError,
@@ -31,7 +31,12 @@ import {
   INITIAL_KITCHENS,
   INITIAL_TRANSFERS,
 } from './lib/seedData';
-import { generateDocId, sanitizeCode } from './lib/format';
+import {
+  formatMonthYearID,
+  generateDocId,
+  getCurrentMonthYear,
+  sanitizeCode,
+} from './lib/format';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Sidebar } from './components/Sidebar';
 import { DashboardView } from './components/DashboardView';
@@ -90,6 +95,8 @@ function MainApp() {
   const [assetsViewKey, setAssetsViewKey] = useState(0);
   const [selectedKitchenSubTab, setSelectedKitchenSubTab] = useState<string>('');
   const [modalDefaultKitchenId, setModalDefaultKitchenId] = useState<string | undefined>(undefined);
+  const [selectedPeriod, setSelectedPeriod] = useState<string>('all');
+  const [periodAssetMode, setPeriodAssetMode] = useState<'cumulative' | 'exact'>('cumulative');
 
   // Modals
   const [assetModalOpen, setAssetModalOpen] = useState(false);
@@ -441,6 +448,37 @@ function MainApp() {
     setTransferModalOpen(true);
   };
 
+  const availablePeriods = useMemo(() => {
+    const set = new Set<string>();
+    set.add(getCurrentMonthYear());
+    assets.forEach((a) => {
+      if (a.acquisitionDate && a.acquisitionDate.length >= 7) {
+        set.add(a.acquisitionDate.slice(0, 7));
+      }
+    });
+    transfers.forEach((t) => {
+      if (t.transferDate && t.transferDate.length >= 7) {
+        set.add(t.transferDate.slice(0, 7));
+      }
+    });
+    return Array.from(set).sort().reverse();
+  }, [assets, transfers]);
+
+  const periodAssets = useMemo(() => {
+    if (selectedPeriod === 'all') return assets;
+    return assets.filter((a) => {
+      const ym = a.acquisitionDate.slice(0, 7);
+      return periodAssetMode === 'cumulative'
+        ? ym <= selectedPeriod
+        : ym === selectedPeriod;
+    });
+  }, [assets, selectedPeriod, periodAssetMode]);
+
+  const periodTransfers = useMemo(() => {
+    if (selectedPeriod === 'all') return transfers;
+    return transfers.filter((t) => t.transferDate.startsWith(selectedPeriod));
+  }, [transfers, selectedPeriod]);
+
   const headerInfo = PAGE_TITLES[activeTab];
 
   return (
@@ -466,9 +504,9 @@ function MainApp() {
         }}
         openMobile={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        assetCount={assets.length}
+        assetCount={periodAssets.length}
         kitchenCount={kitchens.length}
-        transferCount={transfers.length}
+        transferCount={periodTransfers.length}
         dbConnected={dbConnected}
       />
 
@@ -497,6 +535,32 @@ function MainApp() {
 
           {kitchens.length > 0 && (
             <div className="flex items-center gap-2 shrink-0">
+              {/* Global Period Selector */}
+              <div className="relative flex items-center shrink-0">
+                <Calendar
+                  className={`w-3.5 h-3.5 absolute left-2.5 pointer-events-none ${
+                    selectedPeriod !== 'all' ? 'text-teal-700' : 'text-slate-400'
+                  }`}
+                />
+                <select
+                  value={selectedPeriod}
+                  onChange={(e) => setSelectedPeriod(e.target.value)}
+                  aria-label="Pilih periode"
+                  className={`pl-8 pr-7 py-2 text-xs rounded-lg border transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-600/20 ${
+                    selectedPeriod !== 'all'
+                      ? 'bg-teal-50 border-teal-300 text-teal-900 font-semibold'
+                      : 'bg-white border-slate-200 text-slate-700 font-medium hover:bg-slate-50'
+                  }`}
+                >
+                  <option value="all">Semua Periode</option>
+                  {availablePeriods.map((ym) => (
+                    <option key={ym} value={ym}>
+                      {formatMonthYearID(ym)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <button
                 type="button"
                 onClick={() => openTransferModal(null)}
@@ -516,6 +580,60 @@ function MainApp() {
             </div>
           )}
         </header>
+
+        {/* Active Period Context Bar (only visible when a specific month is selected) */}
+        {!loadingData && kitchens.length > 0 && selectedPeriod !== 'all' && (
+          <div className="bg-teal-50/90 border-b border-teal-200 px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="font-semibold text-teal-950 inline-flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-teal-700" />
+                Periode: {formatMonthYearID(selectedPeriod)}
+              </span>
+
+              {activeTab !== 'transfers' && (
+                <div className="inline-flex items-center gap-0.5 p-0.5 bg-white/90 border border-teal-200 rounded-md">
+                  <button
+                    type="button"
+                    onClick={() => setPeriodAssetMode('cumulative')}
+                    className={`px-2 py-1 text-[11px] font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
+                      periodAssetMode === 'cumulative'
+                        ? 'bg-teal-600 text-white'
+                        : 'text-teal-800 hover:bg-teal-50'
+                    }`}
+                  >
+                    Kumulatif s.d. akhir bulan
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPeriodAssetMode('exact')}
+                    className={`px-2 py-1 text-[11px] font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
+                      periodAssetMode === 'exact'
+                        ? 'bg-teal-600 text-white'
+                        : 'text-teal-800 hover:bg-teal-50'
+                    }`}
+                  >
+                    Khusus bulan ini
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="flex items-center gap-3 tabular-nums">
+              <span className="text-teal-800">
+                <strong className="font-semibold">{periodAssets.length}</strong> aset ·{' '}
+                <strong className="font-semibold">{periodTransfers.length}</strong> mutasi
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedPeriod('all')}
+                className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-teal-800 bg-white border border-teal-200 rounded-md hover:bg-teal-100/70 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <RotateCcw className="w-3 h-3" />
+                Semua Periode
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Viewport Body */}
         <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-[1440px] w-full mx-auto">
@@ -570,8 +688,8 @@ function MainApp() {
               {activeTab === 'dashboard' && (
                 <DashboardView
                   kitchens={kitchens}
-                  assets={assets}
-                  transfers={transfers}
+                  assets={periodAssets}
+                  transfers={periodTransfers}
                   onDrillToKitchen={drillToKitchen}
                   onDrillToCategory={drillToCategory}
                   onOpenAddAsset={() => openAddAssetModal()}
@@ -584,7 +702,7 @@ function MainApp() {
                 <AssetsView
                   key={assetsViewKey}
                   kitchens={kitchens}
-                  assets={assets}
+                  assets={periodAssets}
                   initialKitchenFilter={assetsKitchenFilter}
                   initialCategoryFilter={assetsCategoryFilter}
                   onAddAsset={() => openAddAssetModal()}
@@ -597,8 +715,8 @@ function MainApp() {
               {activeTab === 'kitchens' && (
                 <KitchensView
                   kitchens={kitchens}
-                  assets={assets}
-                  transfers={transfers}
+                  assets={periodAssets}
+                  transfers={periodTransfers}
                   activeKitchenId={selectedKitchenSubTab}
                   onAddAssetForKitchen={(kitchenId) => openAddAssetModal(kitchenId)}
                   onEditAsset={openEditAssetModal}
@@ -613,6 +731,8 @@ function MainApp() {
                 <TransfersView
                   kitchens={kitchens}
                   transfers={transfers}
+                  selectedPeriod={selectedPeriod}
+                  onChangePeriod={setSelectedPeriod}
                   onOpenNewTransfer={() => openTransferModal(null)}
                   onExportDone={(msg) => notify('success', msg)}
                 />
@@ -623,6 +743,10 @@ function MainApp() {
                   kitchens={kitchens}
                   assets={assets}
                   transfers={transfers}
+                  selectedPeriod={selectedPeriod}
+                  periodAssetMode={periodAssetMode}
+                  onChangePeriod={setSelectedPeriod}
+                  onChangeAssetMode={setPeriodAssetMode}
                   onExportDone={(msg) => notify('success', msg)}
                 />
               )}

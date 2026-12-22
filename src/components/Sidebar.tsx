@@ -102,7 +102,7 @@ export function Sidebar({
               />
             </span>
             <span className="text-base font-bold tracking-tight text-white">
-              AsetDapurPPN
+              Aset Dapur PPN
             </span>
           </button>
           <button

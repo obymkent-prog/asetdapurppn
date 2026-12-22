@@ -21,6 +21,10 @@ interface ReportsViewProps {
   kitchens: Kitchen[];
   assets: Asset[];
   transfers: TransferRecord[];
+  selectedPeriod: string;
+  periodAssetMode: 'cumulative' | 'exact';
+  onChangePeriod: (period: string) => void;
+  onChangeAssetMode: (mode: 'cumulative' | 'exact') => void;
   onExportDone: (message: string) => void;
 }
 
@@ -35,10 +39,24 @@ export function ReportsView({
   kitchens,
   assets,
   transfers,
+  selectedPeriod,
+  periodAssetMode,
+  onChangePeriod,
+  onChangeAssetMode,
   onExportDone,
 }: ReportsViewProps) {
-  const [periodMode, setPeriodMode] = useState<'all' | 'month'>('month');
-  const [selectedMonth, setSelectedMonth] = useState(getCurrentMonthYear());
+  const periodMode: 'all' | 'month' = selectedPeriod === 'all' ? 'all' : 'month';
+  const selectedMonth = selectedPeriod === 'all' ? getCurrentMonthYear() : selectedPeriod;
+  const setPeriodMode = (mode: 'all' | 'month') => {
+    if (mode === 'all') {
+      onChangePeriod('all');
+    } else if (selectedPeriod === 'all') {
+      onChangePeriod(getCurrentMonthYear());
+    }
+  };
+  const setSelectedMonth = (ym: string) => {
+    if (ym) onChangePeriod(ym);
+  };
   const [kitchenScope, setKitchenScope] = useState('all');
   const [selectedCategories, setSelectedCategories] =
     useState<AssetCategory[]>(ALL_CATEGORIES);
@@ -63,12 +81,14 @@ export function ReportsView({
       if (kitchenScope !== 'all' && a.kitchenId !== kitchenScope) return false;
       if (!selectedCategories.includes(a.category)) return false;
       if (periodMode === 'month') {
-        // Include cumulative active assets acquired up to the end of selected month
-        if (a.acquisitionDate.slice(0, 7) > selectedMonth) return false;
+        const ym = a.acquisitionDate.slice(0, 7);
+        if (periodAssetMode === 'cumulative' ? ym > selectedMonth : ym !== selectedMonth) {
+          return false;
+        }
       }
       return true;
     });
-  }, [assets, kitchenScope, selectedCategories, periodMode, selectedMonth]);
+  }, [assets, kitchenScope, selectedCategories, periodMode, selectedMonth, periodAssetMode]);
 
   const reportTransfers = useMemo(() => {
     return transfers.filter((t) => {
@@ -209,6 +229,19 @@ export function ReportsView({
               onChange={(e) => setSelectedMonth(e.target.value)}
               className="w-full px-3 py-2 text-sm font-mono bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-teal-600 disabled:bg-slate-50 disabled:text-slate-400"
             />
+            {periodMode === 'month' && (
+              <button
+                type="button"
+                onClick={() =>
+                  onChangeAssetMode(periodAssetMode === 'cumulative' ? 'exact' : 'cumulative')
+                }
+                className="mt-1 text-[11px] font-medium text-teal-700 hover:text-teal-800 cursor-pointer"
+              >
+                {periodAssetMode === 'cumulative'
+                  ? 'Mode: Kumulatif s.d. akhir bulan (ubah)'
+                  : 'Mode: Khusus bulan ini (ubah)'}
+              </button>
+            )}
           </div>
 
           <div>
@@ -346,7 +379,9 @@ export function ReportsView({
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
             {periodMode === 'month'
-              ? `Posisi aset kumulatif sampai akhir ${formatMonthYearID(selectedMonth)} & mutasi selama bulan tersebut.`
+              ? periodAssetMode === 'cumulative'
+                ? `Posisi aset kumulatif sampai akhir ${formatMonthYearID(selectedMonth)} & mutasi selama bulan tersebut.`
+                : `Aset yang diperoleh dan mutasi yang terjadi khusus pada ${formatMonthYearID(selectedMonth)}.`
               : 'Seluruh data aset dan riwayat mutasi tanpa filter bulan.'}
           </p>
         </div>

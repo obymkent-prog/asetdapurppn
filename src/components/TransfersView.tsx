@@ -35,6 +35,8 @@ type SortField = 'transferDate' | 'fromKitchen' | 'toKitchen' | 'quantity' | 'va
 interface TransfersViewProps {
   kitchens: Kitchen[];
   transfers: TransferRecord[];
+  selectedPeriod: string;
+  onChangePeriod: (period: string) => void;
   onOpenNewTransfer: () => void;
   onExportDone?: (message: string) => void;
 }
@@ -59,6 +61,8 @@ function formatServerTime(ts: TransferRecord['createdAt']): string {
 export function TransfersView({
   kitchens,
   transfers,
+  selectedPeriod,
+  onChangePeriod,
   onOpenNewTransfer,
   onExportDone,
 }: TransfersViewProps) {
@@ -68,7 +72,8 @@ export function TransfersView({
   const [toFilter, setToFilter] = useState('all');
   const [categoryFilter, setCategoryFilter] = useState<'all' | AssetCategory>('all');
   const [typeFilter, setTypeFilter] = useState<'all' | TransferType>('all');
-  const [monthFilter, setMonthFilter] = useState('all');
+  const monthFilter = selectedPeriod;
+  const setMonthFilter = onChangePeriod;
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
   const [sortField, setSortField] = useState<SortField>('transferDate');
