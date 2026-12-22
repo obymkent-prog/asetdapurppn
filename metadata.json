@@ -1,0 +1,6 @@
+{
+  "name": "Aset Dapur MBG",
+  "description": "Sistem manajemen inventaris aset, sarpras dibeli, sarpras dibuat, alat masak, dan perlengkapan untuk 6 Dapur MBG dengan sinkronisasi Firebase Firestore, mutasi antar dapur, serta ekspor Excel dan PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

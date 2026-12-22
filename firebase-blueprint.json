@@ -1,0 +1,344 @@
+{
+  "entities": {
+    "Kitchen": {
+      "title": "Kitchen",
+      "description": "Data unit Dapur MBG (SPPG) yang dikelola dalam sistem inventaris.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID unik dokumen dapur"
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Kode unit dapur, contoh MBG-01"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Nama lengkap Dapur MBG"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Alamat atau lokasi kecamatan dapur"
+        },
+        "picName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Nama penanggung jawab dapur"
+        },
+        "picPhone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Nomor telepon penanggung jawab"
+        },
+        "capacity": {
+          "type": "integer",
+          "description": "Kapasitas produksi porsi per hari"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat dibuat"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat diperbarui"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "name",
+        "location",
+        "picName",
+        "picPhone",
+        "capacity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Asset": {
+      "title": "Asset",
+      "description": "Aset inventaris dapur MBG mencakup sarpras dibeli, sarpras dibuat, alat masak, dan perlengkapan.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID unik dokumen aset"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Kode inventaris aset"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Nama barang atau sarana prasarana"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "sarpras_dibeli",
+            "sarpras_dibuat",
+            "alat_masak",
+            "perlengkapan"
+          ],
+          "description": "Kategori aset dapur MBG"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "dibeli",
+            "dibuat"
+          ],
+          "description": "Asal perolehan aset (dibeli atau dibuat/fabrikasi)"
+        },
+        "kitchenId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID dapur lokasi aset saat ini"
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Jumlah unit aset"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "Satuan jumlah aset (Unit, Set, Pcs, Buah, Meter, Paket)"
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "Nilai atau harga perolehan per satuan dalam Rupiah"
+        },
+        "condition": {
+          "type": "string",
+          "enum": [
+            "baik",
+            "perlu_servis",
+            "rusak_ringan",
+            "rusak_berat"
+          ],
+          "description": "Kondisi fisik aset saat ini"
+        },
+        "acquisitionDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Tanggal perolehan atau pembuatan format YYYY-MM-DD"
+        },
+        "brandOrMaterial": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Merek, spesifikasi teknis, atau bahan material"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Catatan tambahan atau lokasi ruang spesifik di dapur"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat dibuat"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat diperbarui"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "name",
+        "category",
+        "source",
+        "kitchenId",
+        "quantity",
+        "unit",
+        "unitPrice",
+        "condition",
+        "acquisitionDate",
+        "brandOrMaterial",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transfer": {
+      "title": "Transfer",
+      "description": "Catatan historis pemindahan/mutasi aset antar Dapur MBG.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID unik dokumen mutasi"
+        },
+        "assetId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID dokumen aset asal"
+        },
+        "assetCode": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Kode aset yang dipindahkan"
+        },
+        "assetName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Nama aset yang dipindahkan"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "sarpras_dibeli",
+            "sarpras_dibuat",
+            "alat_masak",
+            "perlengkapan"
+          ],
+          "description": "Kategori aset"
+        },
+        "fromKitchenId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID dapur asal"
+        },
+        "toKitchenId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID dapur tujuan"
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Jumlah unit yang dipindahkan"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Satuan aset"
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "Nilai satuan aset saat mutasi"
+        },
+        "transferType": {
+          "type": "string",
+          "enum": [
+            "penuh",
+            "sebagian"
+          ],
+          "description": "Jenis pemindahan (penuh atau sebagian)"
+        },
+        "transferDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Tanggal mutasi format YYYY-MM-DD"
+        },
+        "handledBy": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Nama petugas penanggung jawab mutasi"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Alasan atau keterangan berita acara mutasi"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat mutasi dicatat"
+        }
+      },
+      "required": [
+        "id",
+        "assetId",
+        "assetCode",
+        "assetName",
+        "category",
+        "fromKitchenId",
+        "toKitchenId",
+        "quantity",
+        "unit",
+        "unitPrice",
+        "transferType",
+        "transferDate",
+        "handledBy",
+        "reason",
+        "createdAt"
+      ]
+    },
+    "SeedMeta": {
+      "title": "SeedMeta",
+      "description": "Penanda inisialisasi awal agar data 6 dapur tidak terduplikasi.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean",
+          "description": "Status apakah inisialisasi awal sudah dilakukan"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "with_sample",
+            "kitchens_only"
+          ],
+          "description": "Mode inisialisasi"
+        },
+        "seededAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server inisialisasi"
+        }
+      },
+      "required": [
+        "seeded",
+        "mode",
+        "seededAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/kitchens/{kitchenId}": {
+      "schema": { "$ref": "Kitchen" },
+      "description": "Daftar 6 unit Dapur MBG beserta lokasi, PIC, dan kapasitas harian."
+    },
+    "/assets/{assetId}": {
+      "schema": { "$ref": "Asset" },
+      "description": "Inventaris seluruh aset dapur MBG (sarpras dibeli, sarpras dibuat, alat masak, perlengkapan)."
+    },
+    "/transfers/{transferId}": {
+      "schema": { "$ref": "Transfer" },
+      "description": "Log historis pemindahan/mutasi aset antar Dapur MBG (append-only)."
+    },
+    "/meta/{metaId}": {
+      "schema": { "$ref": "SeedMeta" },
+      "description": "Dokumen penanda inisialisasi data awal (meta/seed)."
+    }
+  }
+}

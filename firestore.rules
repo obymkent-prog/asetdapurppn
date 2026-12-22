@@ -1,0 +1,212 @@
+rules_version = '2';
+
+// Aset Dapur MBG — Single-workspace open access (tanpa multi-user login)
+// sesuai permintaan pengguna. Integritas skema, tipe data, batas ukuran string/angka,
+// regex ID, timestamp server, immutability, dan referential integrity tetap ditegakkan ketat.
+// Catatan: Disarankan menambahkan autentikasi apabila tautan aplikasi dibagikan secara luas ke publik.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny Catch-All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Primitive Helpers
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidDateString(val) {
+      return val is string && val.size() == 10 && val.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isValidCategory(cat) {
+      return cat in ['sarpras_dibeli', 'sarpras_dibuat', 'alat_masak', 'perlengkapan'];
+    }
+
+    function isValidSource(src) {
+      return src in ['dibeli', 'dibuat'];
+    }
+
+    function isValidCondition(cond) {
+      return cond in ['baik', 'perlu_servis', 'rusak_ringan', 'rusak_berat'];
+    }
+
+    // 3. Entity Validation Blueprints (No existing()/diff() inside helpers)
+    function isValidKitchen(data, kitchenId) {
+      return data.keys().hasAll([
+          'id', 'code', 'name', 'location', 'picName', 'picPhone',
+          'capacity', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'code', 'name', 'location', 'picName', 'picPhone',
+          'capacity', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == kitchenId && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.code is string && data.code.size() >= 2 && data.code.size() <= 20 && data.code.matches('^[A-Z0-9\\-]+$')
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && data.location is string && data.location.size() <= 160
+        && data.picName is string && data.picName.size() <= 80
+        && data.picPhone is string && data.picPhone.size() <= 30
+        && data.capacity is int && data.capacity >= 0 && data.capacity <= 100000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAsset(data, assetId) {
+      return data.keys().hasAll([
+          'id', 'code', 'name', 'category', 'source', 'kitchenId',
+          'quantity', 'unit', 'unitPrice', 'condition', 'acquisitionDate',
+          'brandOrMaterial', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'code', 'name', 'category', 'source', 'kitchenId',
+          'quantity', 'unit', 'unitPrice', 'condition', 'acquisitionDate',
+          'brandOrMaterial', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == assetId && data.id.size() <= 128 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.code is string && data.code.size() >= 2 && data.code.size() <= 40 && data.code.matches('^[A-Z0-9\\-]+$')
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && isValidCategory(data.category)
+        && isValidSource(data.source)
+        && (data.category != 'sarpras_dibeli' || data.source == 'dibeli')
+        && (data.category != 'sarpras_dibuat' || data.source == 'dibuat')
+        && data.kitchenId is string && data.kitchenId.size() > 0 && data.kitchenId.size() <= 64 && data.kitchenId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.quantity is int && data.quantity >= 0 && data.quantity <= 1000000
+        && data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 30
+        && data.unitPrice is number && data.unitPrice >= 0 && data.unitPrice <= 100000000000
+        && isValidCondition(data.condition)
+        && isValidDateString(data.acquisitionDate)
+        && data.brandOrMaterial is string && data.brandOrMaterial.size() <= 120
+        && data.notes is string && data.notes.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTransfer(data, transferId) {
+      return data.keys().hasAll([
+          'id', 'assetId', 'assetCode', 'assetName', 'category',
+          'fromKitchenId', 'toKitchenId', 'quantity', 'unit', 'unitPrice',
+          'transferType', 'transferDate', 'handledBy', 'reason', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'assetId', 'assetCode', 'assetName', 'category',
+          'fromKitchenId', 'toKitchenId', 'quantity', 'unit', 'unitPrice',
+          'transferType', 'transferDate', 'handledBy', 'reason', 'createdAt'
+        ])
+        && data.id is string && data.id == transferId && data.id.size() <= 128 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.assetId is string && data.assetId.size() > 0 && data.assetId.size() <= 128 && data.assetId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.assetCode is string && data.assetCode.size() >= 2 && data.assetCode.size() <= 40 && data.assetCode.matches('^[A-Z0-9\\-]+$')
+        && data.assetName is string && data.assetName.size() >= 2 && data.assetName.size() <= 120
+        && isValidCategory(data.category)
+        && data.fromKitchenId is string && data.fromKitchenId.size() > 0 && data.fromKitchenId.size() <= 64 && data.fromKitchenId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.toKitchenId is string && data.toKitchenId.size() > 0 && data.toKitchenId.size() <= 64 && data.toKitchenId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.fromKitchenId != data.toKitchenId
+        && data.quantity is int && data.quantity >= 1 && data.quantity <= 1000000
+        && data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 30
+        && data.unitPrice is number && data.unitPrice >= 0 && data.unitPrice <= 100000000000
+        && data.transferType in ['penuh', 'sebagian']
+        && isValidDateString(data.transferDate)
+        && data.handledBy is string && data.handledBy.size() <= 80
+        && data.reason is string && data.reason.size() <= 300
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSeedMeta(data) {
+      return data.keys().hasAll(['seeded', 'mode', 'seededAt'])
+        && data.keys().hasOnly(['seeded', 'mode', 'seededAt'])
+        && data.seeded is bool
+        && data.seeded == true
+        && data.mode in ['with_sample', 'kitchens_only']
+        && data.seededAt is timestamp;
+    }
+
+    // 4. Connection Health Check (read-only)
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, create, update, delete: if false;
+    }
+
+    // 5. Sentinel Seed Metadata (create once, read allowed)
+    match /meta/{metaId} {
+      allow get: if isValidId(metaId) && metaId == 'seed';
+      allow list: if false;
+      allow create: if isValidId(metaId)
+        && metaId == 'seed'
+        && isValidSeedMeta(incoming())
+        && incoming().seededAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // 6. Kitchens (6 Dapur MBG)
+    match /kitchens/{kitchenId} {
+      allow get: if isValidId(kitchenId);
+      allow list: if true;
+      allow create: if isValidId(kitchenId)
+        && isValidKitchen(incoming(), kitchenId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(kitchenId)
+        && isValidKitchen(incoming(), kitchenId)
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'code', 'name', 'location', 'picName', 'picPhone', 'capacity', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // 7. Assets (Inventaris Aset Dapur MBG)
+    match /assets/{assetId} {
+      allow get: if isValidId(assetId);
+      allow list: if true;
+      allow create: if isValidId(assetId)
+        && isValidAsset(incoming(), assetId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/kitchens/$(incoming().kitchenId));
+      allow update: if isValidId(assetId)
+        && isValidAsset(incoming(), assetId)
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Edit detail / spesifikasi / kondisi aset
+          (incoming().diff(existing()).affectedKeys().hasOnly([
+            'code', 'name', 'category', 'source', 'quantity', 'unit', 'unitPrice',
+            'condition', 'acquisitionDate', 'brandOrMaterial', 'notes', 'updatedAt'
+          ])) ||
+          // Action: Pindah Penuh antar dapur
+          (incoming().diff(existing()).affectedKeys().hasOnly(['kitchenId', 'updatedAt'])
+            && existsAfter(/databases/$(database)/documents/kitchens/$(incoming().kitchenId))) ||
+          // Action: Pindah Sebagian (pengurangan qty di dapur asal)
+          (incoming().diff(existing()).affectedKeys().hasOnly(['quantity', 'updatedAt'])
+            && incoming().quantity < existing().quantity)
+        );
+      allow delete: if isValidId(assetId);
+    }
+
+    // 8. Transfers (Log Mutasi Antar Dapur — Append-Only Immutable)
+    match /transfers/{transferId} {
+      allow get: if isValidId(transferId);
+      allow list: if true;
+      allow create: if isValidId(transferId)
+        && isValidTransfer(incoming(), transferId)
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/kitchens/$(incoming().fromKitchenId))
+        && existsAfter(/databases/$(database)/documents/kitchens/$(incoming().toKitchenId))
+        && existsAfter(/databases/$(database)/documents/assets/$(incoming().assetId));
+      allow update, delete: if false;
+    }
+  }
+}
