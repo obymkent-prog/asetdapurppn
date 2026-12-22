@@ -350,12 +350,12 @@ export function DashboardView({
         </button>
       </div>
 
-      {/* Kotak Dashboard Per Dapur (6 Dapur MBG) */}
+      {/* Kotak Dashboard Per Dapur (6 Dapur) */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold text-slate-900">
-              Dashboard per Dapur MBG
+              Dashboard per Dapur
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Klik kotak dapur untuk membuka sub tab detail dan inventaris unit tersebut
@@ -672,7 +672,7 @@ export function DashboardView({
               Mutasi Aset Terbaru
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Jejak perpindahan aset terbaru antar unit dapur MBG
+              Jejak perpindahan aset terbaru antar unit dapur
             </p>
           </div>
           <button

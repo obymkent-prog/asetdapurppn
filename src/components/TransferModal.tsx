@@ -177,7 +177,7 @@ export function TransferModal({
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0">
           <div>
             <h2 id="transfer-modal-title" className="text-base font-semibold text-slate-900">
-              Pindahkan Aset Antar Dapur MBG
+              Pindahkan Aset Antar Dapur
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Seluruh perubahan stok dan riwayat mutasi dicatat otomatis di Firestore.
@@ -247,7 +247,7 @@ export function TransferModal({
                       {fromKitchen?.code || selectedAsset.kitchenId}
                     </p>
                     <p className="text-xs text-slate-600 truncate">
-                      {fromKitchen?.name.replace(/^Dapur MBG \d+ - /, '')}
+                      {fromKitchen?.name.replace(/^Dapur\s+(?:[A-Z]+\s+)?\d+\s*-\s*/i, '')}
                     </p>
                   </div>
                   <div className="sm:col-span-1 flex items-center justify-center py-1">
@@ -265,7 +265,7 @@ export function TransferModal({
                     >
                       {targetKitchens.map((k) => (
                         <option key={k.id} value={k.id}>
-                          {k.code} — {k.name.replace(/^Dapur MBG \d+ - /, '')}
+                          {k.code} — {k.name.replace(/^Dapur\s+(?:[A-Z]+\s+)?\d+\s*-\s*/i, '')}
                         </option>
                       ))}
                     </select>

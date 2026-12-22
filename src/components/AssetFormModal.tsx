@@ -47,7 +47,7 @@ function suggestAssetCode(
   kitchen: Kitchen | undefined,
   assets: Asset[],
 ): string {
-  const kCode = kitchen ? kitchen.code.replace(/[^A-Z0-9]/g, '') : 'MBG';
+  const kCode = kitchen ? kitchen.code.replace(/[^A-Z0-9]/g, '') : 'PPN';
   const prefix = `AST-${kCode}-`;
   let maxNum = 0;
   assets.forEach((a) => {
@@ -155,7 +155,7 @@ export function AssetFormModal({
       return;
     }
     if (!kitchenId) {
-      setError('Pilih lokasi Dapur MBG terlebih dahulu.');
+      setError('Pilih lokasi Dapur terlebih dahulu.');
       return;
     }
     if (!Number.isInteger(quantity) || quantity < 0 || quantity > FIELD_LIMITS.quantityMax) {
@@ -221,7 +221,7 @@ export function AssetFormModal({
             <p className="text-xs text-slate-500 mt-0.5">
               {editingAsset
                 ? 'Untuk memindahkan lokasi dapur, gunakan fitur Pindahkan Aset.'
-                : 'Catat sarpras dibeli, sarpras dibuat, alat masak, atau perlengkapan dapur MBG.'}
+                : 'Catat sarpras dibeli, sarpras dibuat, alat masak, atau perlengkapan dapur.'}
             </p>
           </div>
           <button
@@ -278,7 +278,7 @@ export function AssetFormModal({
                 maxLength={FIELD_LIMITS.assetCode}
                 value={code}
                 onChange={(e) => setCode(e.target.value.toUpperCase())}
-                placeholder="AST-MBG01-001"
+                placeholder="AST-PPN01-001"
                 className="w-full px-3 py-2 text-sm font-mono bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15"
               />
             </div>
@@ -302,7 +302,7 @@ export function AssetFormModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-slate-700 mb-1">
-                Lokasi Dapur MBG
+                Lokasi Dapur
               </label>
               <select
                 value={kitchenId}
@@ -359,7 +359,7 @@ export function AssetFormModal({
                 Satuan
               </label>
               <input
-                list="mbg-units"
+                list="asset-units"
                 type="text"
                 required
                 maxLength={FIELD_LIMITS.unit}
@@ -367,7 +367,7 @@ export function AssetFormModal({
                 onChange={(e) => setUnit(e.target.value)}
                 className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15"
               />
-              <datalist id="mbg-units">
+              <datalist id="asset-units">
                 {COMMON_UNITS.map((u) => (
                   <option key={u} value={u} />
                 ))}

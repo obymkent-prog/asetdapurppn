@@ -101,7 +101,7 @@ export function ReportsView({
   const periodValue = periodMode === 'month' ? selectedMonth : 'all';
   const scopeName =
     kitchenScope === 'all'
-      ? `Semua ${kitchens.length} Dapur MBG`
+      ? `Semua ${kitchens.length} Dapur`
       : kitchens.find((k) => k.id === kitchenScope)?.name || kitchenScope;
 
   const handleExcel = () => {
@@ -213,17 +213,17 @@ export function ReportsView({
 
           <div>
             <label className="block text-xs font-medium text-slate-700 mb-1.5">
-              Cakupan Dapur MBG
+              Cakupan Dapur
             </label>
             <select
               value={kitchenScope}
               onChange={(e) => setKitchenScope(e.target.value)}
               className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-teal-600"
             >
-              <option value="all">Semua 6 Dapur MBG</option>
+              <option value="all">Semua 6 Dapur</option>
               {kitchens.map((k) => (
                 <option key={k.id} value={k.id}>
-                  {k.code} — {k.name.replace(/^Dapur MBG \d+ - /, '')}
+                  {k.code} — {k.name.replace(/^Dapur\s+(?:[A-Z]+\s+)?\d+\s*-\s*/i, '')}
                 </option>
               ))}
             </select>

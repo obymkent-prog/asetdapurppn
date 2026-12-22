@@ -573,7 +573,7 @@ export function TransfersView({
                         Tidak ada catatan pemindahan aset yang sesuai.
                       </p>
                       <p className="text-xs text-slate-500 mt-1 mb-4">
-                        Ubah filter audit atau buat pemindahan aset baru antar 6 Dapur MBG.
+                        Ubah filter audit atau buat pemindahan aset baru antar 6 Dapur.
                       </p>
                       <button
                         type="button"
@@ -610,7 +610,7 @@ export function TransfersView({
                             {fromK?.code || t.fromKitchenId}
                           </p>
                           <p className="text-[11px] text-slate-500 truncate max-w-[130px]">
-                            {fromK?.name.replace(/^Dapur MBG \d+ - /, '') || '-'}
+                            {fromK?.name.replace(/^Dapur\s+(?:[A-Z]+\s+)?\d+\s*-\s*/i, '') || '-'}
                           </p>
                         </td>
                         <td className="py-3 px-3 align-top whitespace-nowrap">
@@ -620,7 +620,7 @@ export function TransfersView({
                             {toK?.code || t.toKitchenId}
                           </p>
                           <p className="text-[11px] text-slate-500 truncate max-w-[130px]">
-                            {toK?.name.replace(/^Dapur MBG \d+ - /, '') || '-'}
+                            {toK?.name.replace(/^Dapur\s+(?:[A-Z]+\s+)?\d+\s*-\s*/i, '') || '-'}
                           </p>
                         </td>
                         <td className="py-3 px-3 align-top min-w-[200px]">
@@ -687,7 +687,7 @@ export function TransfersView({
         <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
           <div className="px-5 py-4 border-b border-slate-200 bg-gradient-to-r from-indigo-50/70 via-slate-50/50 to-white">
             <h2 className="text-sm font-semibold text-slate-900">
-              Rekapitulasi Arus Mutasi per Dapur MBG
+              Rekapitulasi Arus Mutasi per Dapur
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Ringkasan aset keluar dan masuk berdasarkan filter aktif ({buildFilterLabel()})
@@ -697,7 +697,7 @@ export function TransfersView({
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 text-xs font-semibold text-slate-700">
-                  <th className="py-3 px-5 bg-slate-100/90">Dapur MBG</th>
+                  <th className="py-3 px-5 bg-slate-100/90">Dapur</th>
                   <th className="py-3 px-3 text-right bg-rose-50/80 text-rose-900">Keluar (Trx)</th>
                   <th className="py-3 px-3 text-right bg-rose-50/80 text-rose-900">Unit Keluar</th>
                   <th className="py-3 px-3 text-right bg-rose-50/80 text-rose-900">Nilai Keluar</th>

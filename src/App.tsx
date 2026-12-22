@@ -53,14 +53,14 @@ import { Toast, type ToastMessage } from './components/Toast';
 const PAGE_TITLES: Record<NavTab, { title: string; subtitle: string }> = {
   dashboard: {
     title: 'Ringkasan Inventaris',
-    subtitle: 'Pantau nilai aset, kondisi, dan sebaran di 6 Dapur MBG',
+    subtitle: 'Pantau nilai aset, kondisi, dan sebaran di 6 Dapur',
   },
   assets: {
     title: 'Inventaris Aset',
     subtitle: 'Kelola sarpras dibeli, sarpras dibuat, alat masak, dan perlengkapan',
   },
   kitchens: {
-    title: '6 Dapur MBG',
+    title: '6 Dapur',
     subtitle: 'Profil unit, penanggung jawab, kapasitas, dan distribusi aset',
   },
   transfers: {
@@ -122,11 +122,21 @@ function MainApp() {
       }
     };
 
+    const stripLegacyPrefix = (value: string) =>
+      value.replace(/\bDapur\s+MBG\b/gi, 'Dapur').replace(/MBG/gi, 'PPN');
+
     const unsubKitchens = onSnapshot(
       query(collection(db, 'kitchens'), limit(20)),
       (snap) => {
         const list: Kitchen[] = snap.docs
-          .map((d) => d.data() as Kitchen)
+          .map((d) => {
+            const data = d.data() as Kitchen;
+            return {
+              ...data,
+              code: stripLegacyPrefix(data.code || ''),
+              name: stripLegacyPrefix(data.name || ''),
+            };
+          })
           .sort((a, b) => a.code.localeCompare(b.code));
         setKitchens(list);
         setSelectedKitchenSubTab((prev) =>
@@ -143,7 +153,14 @@ function MainApp() {
     const unsubAssets = onSnapshot(
       query(collection(db, 'assets'), limit(500)),
       (snap) => {
-        const list: Asset[] = snap.docs.map((d) => d.data() as Asset);
+        const list: Asset[] = snap.docs.map((d) => {
+          const data = d.data() as Asset;
+          return {
+            ...data,
+            code: stripLegacyPrefix(data.code || ''),
+            name: stripLegacyPrefix(data.name || ''),
+          };
+        });
         setAssets(list);
         loadedAssets = true;
         markLoaded();
@@ -156,9 +173,14 @@ function MainApp() {
     const unsubTransfers = onSnapshot(
       query(collection(db, 'transfers'), limit(300)),
       (snap) => {
-        const list: TransferRecord[] = snap.docs.map(
-          (d) => d.data() as TransferRecord,
-        );
+        const list: TransferRecord[] = snap.docs.map((d) => {
+          const data = d.data() as TransferRecord;
+          return {
+            ...data,
+            assetCode: stripLegacyPrefix(data.assetCode || ''),
+            assetName: stripLegacyPrefix(data.assetName || ''),
+          };
+        });
         setTransfers(list);
         loadedTransfers = true;
         markLoaded();
@@ -216,8 +238,8 @@ function MainApp() {
       notify(
         'success',
         mode === 'with_sample'
-          ? '6 Dapur MBG dan data contoh inventaris berhasil disimpan ke Firebase.'
-          : '6 Dapur MBG siap digunakan. Silakan mulai menambahkan aset.',
+          ? '6 Dapur dan data contoh inventaris berhasil disimpan ke Firebase.'
+          : '6 Dapur siap digunakan. Silakan mulai menambahkan aset.',
       );
     } catch (error) {
       handleFirestoreError(error, OperationType.WRITE, 'meta/seed');
@@ -511,10 +533,10 @@ function MainApp() {
                 <Database className="w-6 h-6" />
               </div>
               <h2 className="text-xl font-semibold text-slate-900 mb-2">
-                Siapkan Database 6 Dapur MBG
+                Siapkan Database 6 Dapur
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed max-w-lg mx-auto mb-6">
-                Database Firebase Firestore sudah terhubung langsung dan siap digunakan tanpa login multi-user. Pilih inisialisasi awal untuk membuat 6 unit Dapur MBG (SPPG 01 sampai 06).
+                Database Firebase Firestore sudah terhubung langsung dan siap digunakan tanpa login multi-user. Pilih inisialisasi awal untuk membuat 6 unit Dapur (SPPG 01 sampai 06).
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

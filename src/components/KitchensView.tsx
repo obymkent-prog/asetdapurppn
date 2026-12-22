@@ -639,7 +639,7 @@ export function KitchensView({
           >
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <h2 id="edit-kitchen-title" className="text-base font-semibold text-slate-900">
-                Edit Data Dapur MBG
+                Edit Data Dapur
               </h2>
               <button
                 type="button"
@@ -674,7 +674,7 @@ export function KitchensView({
                 </div>
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Nama Dapur MBG
+                    Nama Dapur
                   </label>
                   <input
                     type="text"

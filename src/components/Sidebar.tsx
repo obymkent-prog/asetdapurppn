@@ -29,7 +29,7 @@ interface SidebarProps {
 const NAV_ITEMS: { id: NavTab; label: string; icon: typeof LayoutDashboard }[] = [
   { id: 'dashboard', label: 'Ringkasan', icon: LayoutDashboard },
   { id: 'assets', label: 'Inventaris Aset', icon: Package },
-  { id: 'kitchens', label: '6 Dapur MBG', icon: Building2 },
+  { id: 'kitchens', label: '6 Dapur', icon: Building2 },
   { id: 'transfers', label: 'Mutasi Aset', icon: ArrowLeftRight },
   { id: 'reports', label: 'Laporan Bulanan', icon: FileSpreadsheet },
 ];
@@ -94,8 +94,12 @@ export function Sidebar({
             onClick={() => handleClick('dashboard')}
             className="flex items-center gap-2.5 text-left cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded"
           >
-            <span className="w-7 h-7 rounded-lg bg-teal-500/20 border border-teal-400/30 text-teal-300 flex items-center justify-center shrink-0">
-              <Building2 className="w-4 h-4" />
+            <span className="w-10 h-9 rounded-lg bg-white border border-slate-700/60 p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+              <img
+                src="/assets/aistudio/Logo_PPN_7028391e.png"
+                alt="Logo PPN Group"
+                className="w-full h-full object-contain"
+              />
             </span>
             <span className="text-base font-bold tracking-tight text-white">
               AsetDapurPPN

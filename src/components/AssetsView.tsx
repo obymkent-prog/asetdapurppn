@@ -145,7 +145,7 @@ export function AssetsView({
   const handleQuickExcel = () => {
     const scopeName =
       kitchenFilter === 'all'
-        ? 'Semua 6 Dapur MBG'
+        ? 'Semua 6 Dapur'
         : kitchenMap.get(kitchenFilter)?.name || kitchenFilter;
     exportToExcel({
       kitchens:
@@ -240,10 +240,10 @@ export function AssetsView({
               aria-label="Filter dapur"
               className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15"
             >
-              <option value="all">Semua 6 Dapur MBG</option>
+              <option value="all">Semua 6 Dapur</option>
               {kitchens.map((k) => (
                 <option key={k.id} value={k.id}>
-                  {k.code} — {k.name.replace(/^Dapur MBG \d+ - /, '')}
+                  {k.code} — {k.name.replace(/^Dapur\s+(?:[A-Z]+\s+)?\d+\s*-\s*/i, '')}
                 </option>
               ))}
             </select>
@@ -438,7 +438,7 @@ export function AssetsView({
                           {kitchen?.code || asset.kitchenId}
                         </p>
                         <p className="text-[11px] text-slate-500 truncate max-w-[140px]">
-                          {kitchen?.name.replace(/^Dapur MBG \d+ - /, '') || '-'}
+                          {kitchen?.name.replace(/^Dapur\s+(?:[A-Z]+\s+)?\d+\s*-\s*/i, '') || '-'}
                         </p>
                       </td>
                       <td className="py-3 px-3 text-right align-top whitespace-nowrap">

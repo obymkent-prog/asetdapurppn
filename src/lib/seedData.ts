@@ -46,8 +46,8 @@ export interface SeedTransfer {
 export const INITIAL_KITCHENS: SeedKitchen[] = [
   {
     id: 'dapur-1',
-    code: 'MBG-01',
-    name: 'Dapur MBG 01 - Pusat Kota',
+    code: 'PPN-01',
+    name: 'Dapur 01 - Pusat Kota',
     location: 'Jl. Merdeka No. 14, Kec. Tengah',
     picName: 'Budi Santoso',
     picPhone: '0812-3456-7801',
@@ -55,8 +55,8 @@ export const INITIAL_KITCHENS: SeedKitchen[] = [
   },
   {
     id: 'dapur-2',
-    code: 'MBG-02',
-    name: 'Dapur MBG 02 - Wilayah Utara',
+    code: 'PPN-02',
+    name: 'Dapur 02 - Wilayah Utara',
     location: 'Jl. Pelabuhan Raya No. 8, Kec. Utara',
     picName: 'Siti Aminah',
     picPhone: '0812-3456-7802',
@@ -64,8 +64,8 @@ export const INITIAL_KITCHENS: SeedKitchen[] = [
   },
   {
     id: 'dapur-3',
-    code: 'MBG-03',
-    name: 'Dapur MBG 03 - Wilayah Timur',
+    code: 'PPN-03',
+    name: 'Dapur 03 - Wilayah Timur',
     location: 'Jl. Pendidikan No. 22, Kec. Timur',
     picName: 'Hendra Wijaya',
     picPhone: '0812-3456-7803',
@@ -73,8 +73,8 @@ export const INITIAL_KITCHENS: SeedKitchen[] = [
   },
   {
     id: 'dapur-4',
-    code: 'MBG-04',
-    name: 'Dapur MBG 04 - Wilayah Selatan',
+    code: 'PPN-04',
+    name: 'Dapur 04 - Wilayah Selatan',
     location: 'Jl. Veteran No. 5, Kec. Selatan',
     picName: 'Ratna Dewi',
     picPhone: '0812-3456-7804',
@@ -82,8 +82,8 @@ export const INITIAL_KITCHENS: SeedKitchen[] = [
   },
   {
     id: 'dapur-5',
-    code: 'MBG-05',
-    name: 'Dapur MBG 05 - Wilayah Barat',
+    code: 'PPN-05',
+    name: 'Dapur 05 - Wilayah Barat',
     location: 'Jl. Diponegoro No. 41, Kec. Barat',
     picName: 'Agus Setiawan',
     picPhone: '0812-3456-7805',
@@ -91,8 +91,8 @@ export const INITIAL_KITCHENS: SeedKitchen[] = [
   },
   {
     id: 'dapur-6',
-    code: 'MBG-06',
-    name: 'Dapur MBG 06 - Sentra Distribusi',
+    code: 'PPN-06',
+    name: 'Dapur 06 - Sentra Distribusi',
     location: 'Kawasan Terpadu Blok C, Kec. Pinggiran',
     picName: 'Rina Kurnia',
     picPhone: '0812-3456-7806',
@@ -103,8 +103,8 @@ export const INITIAL_KITCHENS: SeedKitchen[] = [
 export const INITIAL_ASSETS: SeedAsset[] = [
   // Dapur 1
   {
-    id: 'ast-mbg01-001',
-    code: 'AST-MBG01-001',
+    id: 'ast-ppn01-001',
+    code: 'AST-PPN01-001',
     name: 'Exhaust Hood Stainless 4 Meter',
     category: 'sarpras_dibeli',
     source: 'dibeli',
@@ -118,8 +118,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Area memasak utama jalur A dan B',
   },
   {
-    id: 'ast-mbg01-002',
-    code: 'AST-MBG01-002',
+    id: 'ast-ppn01-002',
+    code: 'AST-PPN01-002',
     name: 'Meja Persiapan Stainless Custom 240x80cm',
     category: 'sarpras_dibuat',
     source: 'dibuat',
@@ -133,8 +133,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Dibuat oleh bengkel las lokal dengan rak bawah',
   },
   {
-    id: 'ast-mbg01-003',
-    code: 'AST-MBG01-003',
+    id: 'ast-ppn01-003',
+    code: 'AST-PPN01-003',
     name: 'Kompor Kwali Range 2 Tungku High Pressure',
     category: 'alat_masak',
     source: 'dibeli',
@@ -148,8 +148,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Terhubung ke jaringan gas sentral',
   },
   {
-    id: 'ast-mbg01-004',
-    code: 'AST-MBG01-004',
+    id: 'ast-ppn01-004',
+    code: 'AST-PPN01-004',
     name: 'Ompreng Food Tray Stainless 5 Sekat',
     category: 'perlengkapan',
     source: 'dibeli',
@@ -163,8 +163,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Disimpan di rak pengering ruang pemorsian',
   },
   {
-    id: 'ast-mbg01-005',
-    code: 'AST-MBG01-005',
+    id: 'ast-ppn01-005',
+    code: 'AST-PPN01-005',
     name: 'Chiller Upright 4 Pintu 1200L',
     category: 'sarpras_dibeli',
     source: 'dibeli',
@@ -180,8 +180,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
 
   // Dapur 2
   {
-    id: 'ast-mbg02-001',
-    code: 'AST-MBG02-001',
+    id: 'ast-ppn02-001',
+    code: 'AST-PPN02-001',
     name: 'Instalasi Pipa Gas Sentral & Detektor Kebocoran',
     category: 'sarpras_dibeli',
     source: 'dibeli',
@@ -195,8 +195,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Kapasitas 8 tabung LPG 50kg',
   },
   {
-    id: 'ast-mbg02-002',
-    code: 'AST-MBG02-002',
+    id: 'ast-ppn02-002',
+    code: 'AST-PPN02-002',
     name: 'Bak Cuci Piring 3 Sink Beton Lapis Keramik',
     category: 'sarpras_dibuat',
     source: 'dibuat',
@@ -210,8 +210,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Ruang pencucian ompreng terpisah',
   },
   {
-    id: 'ast-mbg02-003',
-    code: 'AST-MBG02-003',
+    id: 'ast-ppn02-003',
+    code: 'AST-PPN02-003',
     name: 'Rice Steamer Gas Industri 24 Tray',
     category: 'alat_masak',
     source: 'dibeli',
@@ -225,8 +225,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Karet pintu unit #2 perlu penggantian bulan depan',
   },
   {
-    id: 'ast-mbg02-004',
-    code: 'AST-MBG02-004',
+    id: 'ast-ppn02-004',
+    code: 'AST-PPN02-004',
     name: 'Trolley Angkut Makanan 3 Tingkat',
     category: 'perlengkapan',
     source: 'dibeli',
@@ -242,8 +242,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
 
   // Dapur 3
   {
-    id: 'ast-mbg03-001',
-    code: 'AST-MBG03-001',
+    id: 'ast-ppn03-001',
+    code: 'AST-PPN03-001',
     name: 'Grease Trap Stainless Bawah Tanah 500L',
     category: 'sarpras_dibeli',
     source: 'dibeli',
@@ -257,8 +257,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Saluran pembuangan area cuci belakang',
   },
   {
-    id: 'ast-mbg03-002',
-    code: 'AST-MBG03-002',
+    id: 'ast-ppn03-002',
+    code: 'AST-PPN03-002',
     name: 'Rak Pengering Ompreng Besi Siku & Kasa SS',
     category: 'sarpras_dibuat',
     source: 'dibuat',
@@ -272,8 +272,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Kapasitas 250 ompreng per rak',
   },
   {
-    id: 'ast-mbg03-003',
-    code: 'AST-MBG03-003',
+    id: 'ast-ppn03-003',
+    code: 'AST-PPN03-003',
     name: 'Dandang Kukus Jumbo 100 Liter',
     category: 'alat_masak',
     source: 'dibuat',
@@ -287,8 +287,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: '1 buah pegangan samping las lepas, masih bisa dipakai',
   },
   {
-    id: 'ast-mbg03-004',
-    code: 'AST-MBG03-004',
+    id: 'ast-ppn03-004',
+    code: 'AST-PPN03-004',
     name: 'Ompreng Food Tray Stainless 5 Sekat',
     category: 'perlengkapan',
     source: 'dibeli',
@@ -304,8 +304,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
 
   // Dapur 4
   {
-    id: 'ast-mbg04-001',
-    code: 'AST-MBG04-001',
+    id: 'ast-ppn04-001',
+    code: 'AST-PPN04-001',
     name: 'Chest Freezer 700 Liter',
     category: 'sarpras_dibeli',
     source: 'dibeli',
@@ -319,8 +319,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Penyimpanan protein hewani beku',
   },
   {
-    id: 'ast-mbg04-002',
-    code: 'AST-MBG04-002',
+    id: 'ast-ppn04-002',
+    code: 'AST-PPN04-002',
     name: 'Meja Pemorsian Panjang 400x90cm',
     category: 'sarpras_dibuat',
     source: 'dibuat',
@@ -334,8 +334,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Ruang pemorsian berpendingin udara',
   },
   {
-    id: 'ast-mbg04-003',
-    code: 'AST-MBG04-003',
+    id: 'ast-ppn04-003',
+    code: 'AST-PPN04-003',
     name: 'Wajan Kuali Baja Jumbo Diameter 90cm',
     category: 'alat_masak',
     source: 'dibeli',
@@ -349,8 +349,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Tumis dan olahan lauk porsi besar',
   },
   {
-    id: 'ast-mbg04-004',
-    code: 'AST-MBG04-004',
+    id: 'ast-ppn04-004',
+    code: 'AST-PPN04-004',
     name: 'APAR Powder 6kg & Selimut Api',
     category: 'perlengkapan',
     source: 'dibeli',
@@ -366,8 +366,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
 
   // Dapur 5
   {
-    id: 'ast-mbg05-001',
-    code: 'AST-MBG05-001',
+    id: 'ast-ppn05-001',
+    code: 'AST-PPN05-001',
     name: 'AC Split Cassette Ruang Pemorsian 2 PK',
     category: 'sarpras_dibeli',
     source: 'dibeli',
@@ -381,8 +381,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Menjaga suhu higienis area pengemasan',
   },
   {
-    id: 'ast-mbg05-002',
-    code: 'AST-MBG05-002',
+    id: 'ast-ppn05-002',
+    code: 'AST-PPN05-002',
     name: 'Kanopi Loading Dock & Tirai Plastik PVC',
     category: 'sarpras_dibuat',
     source: 'dibuat',
@@ -396,8 +396,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Area muat box makanan ke kendaraan distribusi',
   },
   {
-    id: 'ast-mbg05-003',
-    code: 'AST-MBG05-003',
+    id: 'ast-ppn05-003',
+    code: 'AST-PPN05-003',
     name: 'Blender / Food Processor Industri 15L',
     category: 'alat_masak',
     source: 'dibeli',
@@ -411,8 +411,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: '1 unit motor dinamo terbakar, menunggu pengajuan ganti',
   },
   {
-    id: 'ast-mbg05-004',
-    code: 'AST-MBG05-004',
+    id: 'ast-ppn05-004',
+    code: 'AST-PPN05-004',
     name: 'Paket APD Dapur (Celemek, Hairnet, Boot)',
     category: 'perlengkapan',
     source: 'dibeli',
@@ -428,8 +428,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
 
   // Dapur 6
   {
-    id: 'ast-mbg06-001',
-    code: 'AST-MBG06-001',
+    id: 'ast-ppn06-001',
+    code: 'AST-PPN06-001',
     name: 'Timbangan Digital Duduk Kapasitas 300kg',
     category: 'sarpras_dibeli',
     source: 'dibeli',
@@ -443,8 +443,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Penerimaan bahan baku beras & sayur di gudang sentra',
   },
   {
-    id: 'ast-mbg06-002',
-    code: 'AST-MBG06-002',
+    id: 'ast-ppn06-002',
+    code: 'AST-PPN06-002',
     name: 'Rak Gudang Kering Besi Siku 5 Tingkat',
     category: 'sarpras_dibuat',
     source: 'dibuat',
@@ -458,8 +458,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Ruang logistik kering sentra distribusi',
   },
   {
-    id: 'ast-mbg06-003',
-    code: 'AST-MBG06-003',
+    id: 'ast-ppn06-003',
+    code: 'AST-PPN06-003',
     name: 'Panci Stock Pot Stainless 150 Liter',
     category: 'alat_masak',
     source: 'dibeli',
@@ -473,8 +473,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
     notes: 'Memasak kuah sayur dan sup skala besar',
   },
   {
-    id: 'ast-mbg06-004',
-    code: 'AST-MBG06-004',
+    id: 'ast-ppn06-004',
+    code: 'AST-PPN06-004',
     name: 'Container Box Makanan Tertutup 95 Liter',
     category: 'perlengkapan',
     source: 'dibeli',
@@ -492,8 +492,8 @@ export const INITIAL_ASSETS: SeedAsset[] = [
 export const INITIAL_TRANSFERS: SeedTransfer[] = [
   {
     id: 'trf-init-001',
-    assetId: 'ast-mbg01-004',
-    assetCode: 'AST-MBG01-004',
+    assetId: 'ast-ppn01-004',
+    assetCode: 'AST-PPN01-004',
     assetName: 'Ompreng Food Tray Stainless 5 Sekat',
     category: 'perlengkapan',
     fromKitchenId: 'dapur-6',
@@ -508,8 +508,8 @@ export const INITIAL_TRANSFERS: SeedTransfer[] = [
   },
   {
     id: 'trf-init-002',
-    assetId: 'ast-mbg03-003',
-    assetCode: 'AST-MBG03-003',
+    assetId: 'ast-ppn03-003',
+    assetCode: 'AST-PPN03-003',
     assetName: 'Dandang Kukus Jumbo 100 Liter',
     category: 'alat_masak',
     fromKitchenId: 'dapur-1',

@@ -14,7 +14,7 @@ export interface ExportOptions {
   assets: Asset[];
   transfers: TransferRecord[];
   periodLabel: string; // e.g. '2026-12' or 'all'
-  kitchenScopeName: string; // e.g. 'Semua 6 Dapur MBG'
+  kitchenScopeName: string; // e.g. 'Semua 6 Dapur'
   preparedBy?: string;
 }
 
@@ -76,13 +76,13 @@ export function exportToExcel(options: ExportOptions): void {
   const grandTotalQty = assets.reduce((s, a) => s + a.quantity, 0);
 
   const summarySheetData = [
-    ['LAPORAN INVENTARIS ASET DAPUR MBG'],
+    ['LAPORAN INVENTARIS ASET DAPUR PPN'],
     [`Periode: ${formattedPeriod}`, '', `Cakupan: ${kitchenScopeName}`],
     [`Tanggal Cetak: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`],
     [],
     [
       'Kode Dapur',
-      'Nama Dapur MBG',
+      'Nama Dapur',
       'Penanggung Jawab',
       'Kapasitas (Porsi/Hari)',
       'Jumlah Jenis Aset',
@@ -188,7 +188,7 @@ export function exportToExcel(options: ExportOptions): void {
   XLSX.utils.book_append_sheet(wb, wsTransfers, 'Riwayat Mutasi');
 
   const slugPeriod = periodLabel === 'all' ? 'semua-periode' : periodLabel;
-  XLSX.writeFile(wb, `Laporan-Aset-Dapur-MBG-${slugPeriod}.xlsx`);
+  XLSX.writeFile(wb, `Laporan-Aset-Dapur-PPN-${slugPeriod}.xlsx`);
 }
 
 export function exportToPDF(options: ExportOptions): void {
@@ -208,7 +208,7 @@ export function exportToPDF(options: ExportOptions): void {
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(16);
   doc.setFont('helvetica', 'bold');
-  doc.text('LAPORAN INVENTARIS ASET DAPUR MBG', 14, 12);
+  doc.text('LAPORAN INVENTARIS ASET DAPUR PPN', 14, 12);
   doc.setFontSize(9.5);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(203, 213, 225);
@@ -248,18 +248,18 @@ export function exportToPDF(options: ExportOptions): void {
     doc.text(k.value, x + 4, 47.5);
   });
 
-  // Table 1: Rekapitulasi Per Dapur MBG
+  // Table 1: Rekapitulasi Per Dapur
   doc.setTextColor(15, 23, 42);
   doc.setFontSize(11);
   doc.setFont('helvetica', 'bold');
-  doc.text('1. Rekapitulasi Aset per Dapur MBG', 14, 60);
+  doc.text('1. Rekapitulasi Aset per Dapur', 14, 60);
 
   const summaryRows = buildKitchenSummaryRows(kitchens, assets);
   autoTable(doc, {
     startY: 63,
     margin: { left: 14, right: 14 },
     head: [[
-      'Kode', 'Nama Dapur MBG', 'PIC', 'Kapasitas', 'Jenis', 'Unit',
+      'Kode', 'Nama Dapur', 'PIC', 'Kapasitas', 'Jenis', 'Unit',
       'Sarpras Dibeli', 'Sarpras Dibuat', 'Alat Masak', 'Perlengkapan', 'Total Nilai', 'Perhatian',
     ]],
     body: summaryRows.map((r) => [
@@ -398,7 +398,7 @@ export function exportToPDF(options: ExportOptions): void {
   doc.text(`Mengetahui,`, 30, sigY);
   doc.text(`Disusun oleh,`, pageWidth - 65, sigY);
   doc.setFont('helvetica', 'bold');
-  doc.text(`Koordinator SPPG / Dapur MBG`, 30, sigY + 20);
+  doc.text(`Koordinator SPPG / Dapur PPN`, 30, sigY + 20);
   doc.text(preparedBy || 'Pengelola Inventaris Aset', pageWidth - 65, sigY + 20);
   doc.setDrawColor(148, 163, 184);
   doc.line(30, sigY + 16, 86, sigY + 16);
@@ -412,7 +412,7 @@ export function exportToPDF(options: ExportOptions): void {
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(148, 163, 184);
     doc.text(
-      `Aset Dapur MBG — Halaman ${i} dari ${pageCount}`,
+      `Aset Dapur PPN — Halaman ${i} dari ${pageCount}`,
       pageWidth / 2,
       doc.internal.pageSize.getHeight() - 7,
       { align: 'center' },
@@ -420,7 +420,7 @@ export function exportToPDF(options: ExportOptions): void {
   }
 
   const slugPeriod = periodLabel === 'all' ? 'semua-periode' : periodLabel;
-  doc.save(`Laporan-Bulanan-Aset-MBG-${slugPeriod}.pdf`);
+  doc.save(`Laporan-Bulanan-Aset-PPN-${slugPeriod}.pdf`);
 }
 
 export function exportSingleTransferPDF(
@@ -436,7 +436,7 @@ export function exportSingleTransferPDF(
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(14);
   doc.setFont('helvetica', 'bold');
-  doc.text('BERITA ACARA PEMINDAHAN ASET DAPUR MBG', 14, 13);
+  doc.text('BERITA ACARA PEMINDAHAN ASET DAPUR PPN', 14, 13);
   doc.setFontSize(9);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(203, 213, 225);
@@ -449,7 +449,7 @@ export function exportSingleTransferPDF(
   doc.setFontSize(10);
   doc.setFont('helvetica', 'normal');
   doc.text(
-    'Pada hari ini telah dilaksanakan pemindahan/mutasi aset inventaris antar unit Dapur MBG dengan rincian sebagai berikut:',
+    'Pada hari ini telah dilaksanakan pemindahan/mutasi aset inventaris antar unit Dapur PPN dengan rincian sebagai berikut:',
     14,
     40,
     { maxWidth: 182 },
@@ -546,7 +546,7 @@ export function exportTransfersAuditExcel(
 
   // Sheet 1: Log Audit Mutasi Lengkap
   const logSheetData = [
-    ['BUKU LOG AUDIT PEMINDAHAN / MUTASI ASET DAPUR MBG'],
+    ['BUKU LOG AUDIT PEMINDAHAN / MUTASI ASET DAPUR PPN'],
     [`Filter Aktif: ${filterLabel}`, '', `Tanggal Cetak: ${printDate}`],
     [],
     [
@@ -598,12 +598,12 @@ export function exportTransfersAuditExcel(
   // Sheet 2: Rekap Arus per Dapur
   const flowRows = buildKitchenFlowRows(transfers, kitchens);
   const flowSheetData = [
-    ['REKAPITULASI ARUS MUTASI PER DAPUR MBG'],
+    ['REKAPITULASI ARUS MUTASI PER DAPUR'],
     [`Filter Aktif: ${filterLabel}`],
     [],
     [
       'Kode Dapur',
-      'Nama Dapur MBG',
+      'Nama Dapur',
       'PIC',
       'Transaksi Keluar',
       'Unit Keluar',
@@ -634,7 +634,7 @@ export function exportTransfersAuditExcel(
   XLSX.utils.book_append_sheet(wb, wsFlow, 'Rekap Arus Dapur');
 
   const stamp = new Date().toISOString().slice(0, 10);
-  XLSX.writeFile(wb, `Log-Audit-Mutasi-MBG-${stamp}.xlsx`);
+  XLSX.writeFile(wb, `Log-Audit-Mutasi-PPN-${stamp}.xlsx`);
 }
 
 export function exportTransfersAuditPDF(
@@ -655,7 +655,7 @@ export function exportTransfersAuditPDF(
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(15);
   doc.setFont('helvetica', 'bold');
-  doc.text('BUKU LOG AUDIT PEMINDAHAN ASET DAPUR MBG', 14, 12);
+  doc.text('BUKU LOG AUDIT PEMINDAHAN ASET DAPUR PPN', 14, 12);
   doc.setFontSize(9);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(203, 213, 225);
@@ -736,14 +736,14 @@ export function exportTransfersAuditPDF(
   doc.setTextColor(15, 23, 42);
   doc.setFontSize(10.5);
   doc.setFont('helvetica', 'bold');
-  doc.text('2. Rekapitulasi Arus Mutasi per Dapur MBG', 14, flowY);
+  doc.text('2. Rekapitulasi Arus Mutasi per Dapur', 14, flowY);
 
   const flowRows = buildKitchenFlowRows(transfers, kitchens);
   autoTable(doc, {
     startY: flowY + 3,
     margin: { left: 14, right: 14 },
     head: [[
-      'Kode', 'Nama Dapur MBG', 'Keluar (Trx)', 'Unit Keluar', 'Nilai Keluar', 'Masuk (Trx)', 'Unit Masuk', 'Nilai Masuk', 'Selisih Nilai',
+      'Kode', 'Nama Dapur', 'Keluar (Trx)', 'Unit Keluar', 'Nilai Keluar', 'Masuk (Trx)', 'Unit Masuk', 'Nilai Masuk', 'Selisih Nilai',
     ]],
     body: flowRows.map((r) => [
       r.kode,
@@ -794,7 +794,7 @@ export function exportTransfersAuditPDF(
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(148, 163, 184);
     doc.text(
-      `Log Audit Mutasi Aset Dapur MBG — Halaman ${i} dari ${pageCount}`,
+      `Log Audit Mutasi Aset Dapur PPN — Halaman ${i} dari ${pageCount}`,
       pageWidth / 2,
       doc.internal.pageSize.getHeight() - 7,
       { align: 'center' },
@@ -802,6 +802,6 @@ export function exportTransfersAuditPDF(
   }
 
   const stamp = new Date().toISOString().slice(0, 10);
-  doc.save(`Log-Audit-Mutasi-MBG-${stamp}.pdf`);
+  doc.save(`Log-Audit-Mutasi-PPN-${stamp}.pdf`);
 }
 
